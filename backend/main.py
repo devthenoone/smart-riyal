@@ -1270,17 +1270,14 @@ async def sms_inbound(
 # Serve static assets — must come after all API routes
 _assets_dir = os.path.join(FRONTEND_DIR, "assets")
 if os.path.isdir(_assets_dir):
-    # Production: Vite build output has an /assets folder
     app.mount("/assets", StaticFiles(directory=_assets_dir), name="vite-assets")
-else:
-    # Development: legacy Alpine.js frontend
-    _css = os.path.join(FRONTEND_DIR, "css")
-    _js  = os.path.join(FRONTEND_DIR, "js")
-    if os.path.isdir(_css):
-        app.mount("/css", StaticFiles(directory=_css), name="css-static")
-    if os.path.isdir(_js):
-        app.mount("/js",  StaticFiles(directory=_js),  name="js-static")
-    app.mount("/static", StaticFiles(directory=FRONTEND_DIR), name="static")
+_css = os.path.join(FRONTEND_DIR, "css")
+_js  = os.path.join(FRONTEND_DIR, "js")
+if os.path.isdir(_css):
+    app.mount("/css", StaticFiles(directory=_css), name="css-static")
+if os.path.isdir(_js):
+    app.mount("/js",  StaticFiles(directory=_js),  name="js-static")
+app.mount("/static", StaticFiles(directory=FRONTEND_DIR), name="static")
 
 # SPA catch-all — return index.html for any unmatched path
 from fastapi.responses import HTMLResponse

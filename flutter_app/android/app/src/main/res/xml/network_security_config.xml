@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Network security configuration for Smart Riyal.
+
+    LOCAL DEVELOPMENT:
+    Allows cleartext HTTP to the local dev server IP only.
+    In production, remove the <domain-config> block and use HTTPS exclusively.
+
+    PRODUCTION CHECKLIST:
+    1. Remove or update the domain-config block.
+    2. Set kApiBase to an https:// URL.
+    3. Consider adding certificate pinning via <pin-set> for your production cert.
+-->
+<network-security-config>
+
+    <!-- Allow HTTP only to the local dev backend during development -->
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="false">192.168.110.115</domain>
+    </domain-config>
+
+    <!-- Everything else must use HTTPS -->
+    <base-config cleartextTrafficPermitted="false">
+        <trust-anchors>
+            <certificates src="system"/>
+        </trust-anchors>
+    </base-config>
+
+</network-security-config>

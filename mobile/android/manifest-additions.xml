@@ -1,0 +1,53 @@
+<!--
+  ADD THESE LINES to android/app/src/main/AndroidManifest.xml
+  ─────────────────────────────────────────────────────────────
+
+  1) Inside <manifest> block (before <application>):
+-->
+
+    <!-- SMS auto-tracking permissions -->
+    <uses-permission android:name="android.permission.RECEIVE_SMS" />
+    <uses-permission android:name="android.permission.READ_SMS" />
+    <!-- Network (already present, just confirming) -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <!-- Camera for receipt scanning -->
+    <uses-permission android:name="android.permission.CAMERA" />
+    <!-- Biometrics for Face ID / Fingerprint -->
+    <uses-permission android:name="android.permission.USE_BIOMETRIC" />
+    <uses-permission android:name="android.permission.USE_FINGERPRINT" />
+    <!-- Notifications -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- Boot receiver (SMS listener after phone restart) -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <!-- Vibration for haptic feedback -->
+    <uses-permission android:name="android.permission.VIBRATE" />
+
+<!--
+  2) Inside <application> block:
+-->
+
+    <!-- Background SMS receiver — fires even when app is closed -->
+    <receiver
+        android:name=".SmsBroadcastReceiver"
+        android:exported="true"
+        android:enabled="true">
+        <intent-filter android:priority="999">
+            <action android:name="android.provider.Telephony.SMS_RECEIVED"/>
+        </intent-filter>
+        <!-- Also restart SMS listener after phone reboot -->
+        <intent-filter>
+            <action android:name="android.intent.action.BOOT_COMPLETED"/>
+        </intent-filter>
+    </receiver>
+
+    <!-- File provider for camera/receipt uploads -->
+    <provider
+        android:name="androidx.core.content.FileProvider"
+        android:authorities="${applicationId}.fileprovider"
+        android:exported="false"
+        android:grantUriPermissions="true">
+        <meta-data
+            android:name="android.support.FILE_PROVIDER_PATHS"
+            android:resource="@xml/file_paths"/>
+    </provider>

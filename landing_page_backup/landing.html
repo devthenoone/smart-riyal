@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Riyal — Landing Page (Backup)</title>
+  <!-- Restore these CDN links when using standalone -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: { extend: { colors: { brand: { DEFAULT: "#8D1B3D", hover: "#6b1530" } } } }
+    }
+  </script>
+  <link rel="stylesheet" href="../frontend/css/style.css">
+  <!-- NOTE: This page uses Alpine.js x-show which needs the main app context -->
+  <!-- For standalone use, convert x-show to regular display:block/none -->
+</head>
+<body>
+<!-- ═══════════════════════════════════════════════════════════
+     SMART RIYAL — LANDING PAGE BACKUP
+     Removed from main app on 2026-06-26.
+     User said: "keep it, i might use it later"
+     To restore: paste section back into frontend/index.html between
+     the splash script and the AUTH SCREENS section.
+═══════════════════════════════════════════════════════════ -->
+     LANDING PAGE
+═══════════════════════════════════════════════════════════ -->
+<div x-show="!userId && !showSetup" style="background:var(--bg)">
+
+  <!-- ── Landing Nav ─────────────────────────────────────────── -->
+  <nav class="lp-nav-glass sticky top-0 z-50 px-5 py-3" style="background:rgba(255,255,255,0.88);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--border)">
+    <div class="max-w-6xl mx-auto flex items-center justify-between">
+      <!-- Logo -->
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0" style="background:linear-gradient(135deg,#c0274f,#7a1535);box-shadow:0 4px 14px rgba(141,27,61,0.45)">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-5 h-5">
+            <rect x="2.5" y="15" width="4" height="7" rx="1.2" fill="rgba(255,255,255,0.4)"/>
+            <rect x="9.5" y="10" width="4" height="12" rx="1.2" fill="rgba(255,255,255,0.7)"/>
+            <rect x="16.5" y="4" width="4" height="18" rx="1.2" fill="white"/>
+            <path d="M21 1L22 3.3L24 4.2L22 5.1L21 7.4L20 5.1L18 4.2L20 3.3Z" fill="rgba(255,215,80,0.9)"/>
+          </svg>
+        </div>
+        <div class="flex items-baseline gap-1">
+          <span class="font-extrabold text-sm tracking-tight" style="color:var(--text)">Smart</span>
+          <span class="font-extrabold text-sm tracking-tight" style="color:var(--brand)">Riyal</span>
+        </div>
+        <span class="hidden sm:block text-xs px-2 py-0.5 rounded-full font-semibold" style="background:var(--brand-bg);color:var(--brand)">Qatar AI</span>
+      </div>
+      <!-- Desktop nav links -->
+      <div class="hidden md:flex items-center gap-1">
+        <a onclick="document.getElementById('lp-features').scrollIntoView({behavior:'smooth'})" class="nav-link cursor-pointer">Features</a>
+        <a onclick="document.getElementById('lp-howitworks').scrollIntoView({behavior:'smooth'})" class="nav-link cursor-pointer">How it works</a>
+        <a onclick="document.getElementById('lp-pricing').scrollIntoView({behavior:'smooth'})" class="nav-link cursor-pointer">Pricing</a>
+      </div>
+      <!-- Right actions -->
+      <div class="flex items-center gap-2">
+        <button @click="toggleDark()" class="icon-btn hidden sm:flex" :title="dark ? 'Light mode' : 'Dark mode'">
+          <svg x-show="!dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg x-show="dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+        <button @click="authMode = 'login'; showSetup = true" class="btn-secondary text-xs py-1.5 px-4">Sign In</button>
+        <button @click="authMode = 'signup'; showSetup = true; setupStep = 1" class="btn-primary text-xs py-1.5 px-4">
+          Get Started Free
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-3.5 h-3.5"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ── Hero ────────────────────────────────────────────────── -->
+  <section class="relative overflow-hidden" style="background:linear-gradient(165deg,#09090b 0%,#150810 45%,#2a0f1c 100%);min-height:92vh;display:flex;align-items:center">
+    <!-- Dual glow blobs -->
+    <div class="lp-glow absolute pointer-events-none" style="top:-120px;left:10%;width:600px;height:600px;border-radius:50%;background:radial-gradient(ellipse,rgba(141,27,61,0.5) 0%,transparent 65%);filter:blur(90px)"></div>
+    <div class="lp-glow absolute pointer-events-none" style="bottom:-80px;right:5%;width:400px;height:400px;border-radius:50%;background:radial-gradient(ellipse,rgba(80,10,35,0.35) 0%,transparent 65%);filter:blur(70px);animation-delay:2.5s"></div>
+    <!-- Grid texture -->
+    <div class="absolute inset-0 pointer-events-none" style="background-image:linear-gradient(rgba(255,255,255,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.03) 1px,transparent 1px);background-size:44px 44px;mask-image:radial-gradient(ellipse 90% 70% at 50% 0%,black,transparent)"></div>
+    <!-- Subtle bottom gradient fade -->
+    <div class="absolute bottom-0 left-0 right-0 h-32 pointer-events-none" style="background:linear-gradient(to top,rgba(10,4,8,0.6),transparent)"></div>
+
+    <div class="relative max-w-6xl mx-auto px-5 py-24 w-full">
+      <div class="grid lg:grid-cols-2 gap-16 items-center">
+
+        <!-- Left: Text content -->
+        <div class="text-center lg:text-left">
+          <!-- Top badge -->
+          <div class="lp-fadein inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold mb-7"
+            style="background:rgba(141,27,61,0.18);border:1px solid rgba(141,27,61,0.4);color:#f5a3b5">
+            <span class="inline-block w-1.5 h-1.5 rounded-full" style="background:#4ade80;box-shadow:0 0 6px #4ade80;animation:lp-pulse-ring 2s ease-out infinite"></span>
+            🇶🇦 Built for Qatar &nbsp;·&nbsp; Powered by Google Gemini AI
+          </div>
+          <!-- Headline -->
+          <h1 class="lp-fadein-1 font-extrabold text-white leading-[1.08] tracking-tight mb-5" style="font-size:clamp(2.2rem,5vw,3.6rem)">
+            Save More.<br>
+            <span style="background:linear-gradient(135deg,#ff8fab 15%,#c0274f 85%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">
+              Stress Less.
+            </span><br>
+            Live Better in Doha.
+          </h1>
+          <!-- Sub -->
+          <p class="lp-fadein-2 text-base leading-relaxed mb-8 max-w-lg mx-auto lg:mx-0" style="color:rgba(255,255,255,0.5)">
+            The only AI budget app designed for Qatar. Track every riyal, get personalised savings advice, scan receipts in seconds, find the cheapest deals near you — and win prizes.
+          </p>
+          <!-- CTAs -->
+          <div class="lp-fadein-3 flex flex-wrap items-center gap-3 justify-center lg:justify-start mb-9">
+            <button @click="authMode = 'signup'; showSetup = true; setupStep = 1"
+              class="flex items-center gap-2 px-7 py-3.5 rounded-xl font-bold text-sm text-white transition-all hover:scale-105 active:scale-95"
+              style="background:linear-gradient(135deg,#8D1B3D,#c0274f);box-shadow:0 8px 36px rgba(141,27,61,0.55)">
+              Start Free Today
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </button>
+            <button onclick="document.getElementById('lp-features').scrollIntoView({behavior:'smooth'})"
+              class="flex items-center gap-2 text-sm font-semibold px-5 py-3.5 rounded-xl transition-all"
+              style="color:rgba(255,255,255,0.55);border:1px solid rgba(255,255,255,0.12);background:rgba(255,255,255,0.04)">
+              See features
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+          </div>
+          <!-- Social proof row -->
+          <div class="lp-fadein-4 flex flex-wrap items-center gap-5 justify-center lg:justify-start">
+            <!-- Avatar stack -->
+            <div class="flex items-center gap-3">
+              <div class="flex -space-x-2.5">
+                <div class="relative w-9 h-9 rounded-full border-2 flex items-center justify-center text-xs font-bold text-white lp-pulse" style="border-color:#09090b;background:linear-gradient(135deg,#8D1B3D,#c0274f)">A</div>
+                <div class="w-9 h-9 rounded-full border-2 flex items-center justify-center text-xs font-bold text-white" style="border-color:#09090b;background:linear-gradient(135deg,#1d4ed8,#60a5fa)">M</div>
+                <div class="w-9 h-9 rounded-full border-2 flex items-center justify-center text-xs font-bold text-white" style="border-color:#09090b;background:linear-gradient(135deg,#059669,#34d399)">S</div>
+                <div class="w-9 h-9 rounded-full border-2 flex items-center justify-center text-xs font-bold text-white" style="border-color:#09090b;background:linear-gradient(135deg,#7c3aed,#c4b5fd)">F</div>
+                <div class="w-9 h-9 rounded-full border-2 flex items-center justify-center text-xs font-bold" style="border-color:#09090b;background:rgba(255,255,255,0.08);color:rgba(255,255,255,0.5)">+</div>
+              </div>
+              <div>
+                <div class="text-xs font-bold text-white">2,400+ users in Qatar</div>
+                <div class="text-yellow-400 text-xs tracking-wide">★★★★★ <span style="color:rgba(255,255,255,0.35)">rated</span></div>
+              </div>
+            </div>
+            <div class="w-px h-9" style="background:rgba(255,255,255,0.1)"></div>
+            <div class="flex items-center gap-2">
+              <div class="w-7 h-7 rounded-lg flex items-center justify-center flex-shrink-0" style="background:rgba(255,255,255,0.07)">
+                <svg viewBox="0 0 24 24" class="w-3.5 h-3.5" fill="none" stroke="rgba(255,255,255,0.6)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              </div>
+              <div>
+                <div class="text-xs font-semibold text-white">Bank-grade security</div>
+                <div class="text-xs" style="color:rgba(255,255,255,0.35)">Data stays private</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: App mockup + floating cards -->
+        <div class="hidden lg:flex justify-center items-center relative" style="min-height:500px">
+
+          <!-- Main dashboard mockup -->
+          <div class="lp-float z-10 relative" style="width:290px">
+            <div class="rounded-2xl overflow-hidden shadow-2xl" style="background:#111;border:1px solid rgba(255,255,255,0.09)">
+              <!-- macOS-style title bar -->
+              <div class="flex items-center gap-2 px-3 py-2.5" style="background:#0a0a0a;border-bottom:1px solid rgba(255,255,255,0.06)">
+                <div class="flex gap-1.5">
+                  <div class="w-2.5 h-2.5 rounded-full" style="background:#ff5f57"></div>
+                  <div class="w-2.5 h-2.5 rounded-full" style="background:#febc2e"></div>
+                  <div class="w-2.5 h-2.5 rounded-full" style="background:#28c840"></div>
+                </div>
+                <div class="flex-1 flex items-center justify-center gap-1.5">
+                  <div class="w-3.5 h-3.5 rounded-sm flex items-center justify-center" style="background:linear-gradient(135deg,#c0274f,#7a1535)">
+                    <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+                      <rect x="1.5" y="10" width="2.5" height="5" rx="0.7" fill="rgba(255,255,255,0.4)"/>
+                      <rect x="6" y="7" width="2.5" height="8" rx="0.7" fill="rgba(255,255,255,0.7)"/>
+                      <rect x="10.5" y="3" width="2.5" height="12" rx="0.7" fill="white"/>
+                      <path d="M13.5 1L14.2 2.5L16 3.2L14.2 3.9L13.5 5.4L12.8 3.9L11 3.2L12.8 2.5Z" fill="rgba(255,215,80,0.85)"/>
+                    </svg>
+                  </div>
+                  <span class="text-[10px] font-semibold" style="color:rgba(255,255,255,0.5)">Smart Riyal · Dashboard</span>
+                </div>
+              </div>
+              <!-- Dashboard header banner -->
+              <div class="px-3 pt-3 pb-3" style="background:linear-gradient(135deg,#8D1B3D 0%,#5C0F27 100%)">
+                <div class="flex items-center justify-between mb-2.5">
+                  <div>
+                    <p class="text-white/40 text-[9px] font-semibold uppercase tracking-widest">May 2026</p>
+                    <p class="text-white font-bold text-sm mt-0.5">Hello, Ahmed 👋</p>
+                  </div>
+                  <div class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold text-white" style="background:rgba(255,255,255,0.2)">A</div>
+                </div>
+                <div class="grid grid-cols-3 gap-1.5">
+                  <div class="rounded-xl p-2 text-center" style="background:rgba(255,255,255,0.13)">
+                    <div class="text-white/45 text-[8px] uppercase tracking-wide">Salary</div>
+                    <div class="text-white font-bold text-[11px] mt-0.5">12,000</div>
+                    <div class="text-white/35 text-[8px]">QAR</div>
+                  </div>
+                  <div class="rounded-xl p-2 text-center" style="background:rgba(255,255,255,0.13)">
+                    <div class="text-white/45 text-[8px] uppercase tracking-wide">Balance</div>
+                    <div class="text-white font-bold text-[11px] mt-0.5">7,840</div>
+                    <div class="text-white/35 text-[8px]">QAR</div>
+                  </div>
+                  <div class="rounded-xl p-2 text-center" style="background:rgba(255,255,255,0.13)">
+                    <div class="text-white/45 text-[8px] uppercase tracking-wide">Saved</div>
+                    <div class="text-green-300 font-bold text-[11px] mt-0.5">+2,100</div>
+                    <div class="text-green-300/50 text-[8px]">QAR</div>
+                  </div>
+                </div>
+              </div>
+              <!-- Spending breakdown -->
+              <div class="p-3 space-y-2.5">
+                <p class="text-[9px] font-bold uppercase tracking-widest" style="color:rgba(255,255,255,0.25)">Top Spending</p>
+                <div>
+                  <div class="flex justify-between text-[10px] mb-1">
+                    <span style="color:rgba(255,255,255,0.55)">🍔 Food & Delivery</span>
+                    <span class="font-semibold text-white">1,200 <span style="color:rgba(255,255,255,0.35)">QAR</span></span>
+                  </div>
+                  <div class="h-1.5 rounded-full overflow-hidden" style="background:rgba(255,255,255,0.07)">
+                    <div class="h-full rounded-full" style="width:58%;background:linear-gradient(90deg,#8D1B3D,#e63c6e)"></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="flex justify-between text-[10px] mb-1">
+                    <span style="color:rgba(255,255,255,0.55)">🚗 Transport</span>
+                    <span class="font-semibold text-white">620 <span style="color:rgba(255,255,255,0.35)">QAR</span></span>
+                  </div>
+                  <div class="h-1.5 rounded-full overflow-hidden" style="background:rgba(255,255,255,0.07)">
+                    <div class="h-full rounded-full" style="width:30%;background:#3b82f6"></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="flex justify-between text-[10px] mb-1">
+                    <span style="color:rgba(255,255,255,0.55)">🏠 Rent</span>
+                    <span class="font-semibold text-white">2,500 <span style="color:rgba(255,255,255,0.35)">QAR</span></span>
+                  </div>
+                  <div class="h-1.5 rounded-full overflow-hidden" style="background:rgba(255,255,255,0.07)">
+                    <div class="h-full rounded-full" style="width:100%;background:#8b5cf6"></div>
+                  </div>
+                </div>
+              </div>
+              <!-- AI tip -->
+              <div class="mx-3 mb-3 p-2.5 rounded-xl" style="background:rgba(141,27,61,0.22);border:1px solid rgba(141,27,61,0.35)">
+                <p class="text-[9px] font-bold uppercase tracking-widest mb-1" style="color:#f5a3b5">🤖 AI Insight</p>
+                <p class="text-[10px] leading-relaxed" style="color:rgba(255,255,255,0.7)">Switch to LuLu — save <span class="text-green-400 font-bold">340 QAR</span> on groceries this month.</p>
+              </div>
+            </div>
+            <!-- Gold prize badge -->
+            <div class="absolute -top-5 -right-10 px-3 py-2 rounded-xl text-xs font-bold text-white shadow-2xl lp-notif-3"
+              style="background:linear-gradient(135deg,#C9A227,#8a5e10);white-space:nowrap;border:1px solid rgba(255,255,255,0.15)">
+              🏆 iPhone 17 Pro Max Draw
+            </div>
+          </div>
+
+          <!-- Floating card: Expense logged -->
+          <div class="absolute lp-notif z-20" style="top:30px;left:-20px">
+            <div class="px-3 py-2.5 rounded-xl shadow-2xl flex items-center gap-2.5" style="background:#1a1a1a;border:1px solid rgba(255,255,255,0.1);backdrop-filter:blur(8px)">
+              <div class="w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0" style="background:rgba(141,27,61,0.2)">
+                <span class="text-base">💳</span>
+              </div>
+              <div>
+                <div class="text-[11px] font-semibold text-white">Expense logged</div>
+                <div class="text-[10px]" style="color:rgba(255,255,255,0.4)">Talabat · 42 QAR</div>
+              </div>
+              <div class="ml-1 text-green-400 text-xs">✓</div>
+            </div>
+          </div>
+
+          <!-- Floating card: Savings up -->
+          <div class="absolute lp-notif-2 z-20" style="bottom:60px;right:-30px">
+            <div class="px-3 py-2.5 rounded-xl shadow-2xl flex items-center gap-2.5" style="background:#1a1a1a;border:1px solid rgba(22,163,74,0.3);backdrop-filter:blur(8px)">
+              <div class="w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0" style="background:rgba(22,163,74,0.15)">
+                <span class="text-base">📈</span>
+              </div>
+              <div>
+                <div class="text-[11px] font-semibold" style="color:#4ade80">Savings up 18%</div>
+                <div class="text-[10px]" style="color:rgba(255,255,255,0.4)">vs last month</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Floating card: Receipt scanned -->
+          <div class="absolute lp-notif z-20" style="top:45%;right:-45px;animation-delay:1.2s">
+            <div class="px-3 py-2.5 rounded-xl shadow-2xl" style="background:#1a1a1a;border:1px solid rgba(141,27,61,0.3);backdrop-filter:blur(8px)">
+              <div class="flex items-center gap-2 mb-1">
+                <span class="text-sm">📷</span>
+                <span class="text-[10px] font-semibold text-white">Receipt Scanned</span>
+              </div>
+              <div class="text-[9px]" style="color:rgba(255,255,255,0.4)">Carrefour · 3 items · 87 QAR</div>
+              <div class="text-[10px] font-bold mt-0.5" style="color:#f5a3b5">Auto-added ✓</div>
+            </div>
+          </div>
+
+          <!-- Floating card: AI deal -->
+          <div class="absolute lp-notif-3 z-20" style="bottom:130px;left:-35px">
+            <div class="px-3 py-2.5 rounded-xl shadow-2xl" style="background:#1a1a1a;border:1px solid rgba(234,179,8,0.25);backdrop-filter:blur(8px)">
+              <div class="flex items-center gap-2 mb-1">
+                <span class="text-sm">📍</span>
+                <span class="text-[10px] font-semibold text-white">Deal Found</span>
+              </div>
+              <div class="text-[9px]" style="color:rgba(255,255,255,0.4)">LuLu Hypermarket near you</div>
+              <div class="text-[10px] font-bold mt-0.5 text-yellow-400">Save 340 QAR ↓</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Stats Bar ───────────────────────────────────────────── -->
+  <section style="background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+    <div class="max-w-5xl mx-auto px-5 py-12">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-8">
+        <div class="text-center lp-stat lp-stat-1">
+          <div class="text-3xl sm:text-4xl font-extrabold mb-1" style="color:var(--text)">2,400+</div>
+          <div class="text-sm font-medium" style="color:var(--text-2)">Active Users in Qatar</div>
+          <div class="text-xs mt-1" style="color:var(--text-3)">Doha & across Qatar</div>
+        </div>
+        <div class="text-center lp-stat lp-stat-2">
+          <div class="text-3xl sm:text-4xl font-extrabold mb-1" style="color:var(--text)">3.2M</div>
+          <div class="text-sm font-medium" style="color:var(--text-2)">QAR Tracked Monthly</div>
+          <div class="text-xs mt-1" style="color:var(--text-3)">By our users</div>
+        </div>
+        <div class="text-center lp-stat lp-stat-3">
+          <div class="text-3xl sm:text-4xl font-extrabold mb-1" style="color:var(--brand)">18%</div>
+          <div class="text-sm font-medium" style="color:var(--text-2)">Avg. Savings Boost</div>
+          <div class="text-xs mt-1" style="color:var(--text-3)">In the first 30 days</div>
+        </div>
+        <div class="text-center lp-stat lp-stat-4">
+          <div class="text-3xl sm:text-4xl font-extrabold mb-1" style="color:var(--text)">6,500</div>
+          <div class="text-sm font-medium" style="color:var(--text-2)">QAR Prize Draw</div>
+          <div class="text-xs mt-1" style="color:var(--brand)">iPhone 17 Pro Max 🏆</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Qatar Brands Ticker ─────────────────────────────────── -->
+  <section class="py-7 overflow-hidden" style="background:var(--bg);border-bottom:1px solid var(--border)">
+    <div class="lp-ticker-wrap">
+      <div class="lp-ticker flex items-center gap-10 whitespace-nowrap" style="animation:lp-ticker 22s linear infinite">
+        <span class="text-sm font-semibold flex items-center gap-2" style="color:var(--text-2)"><span>🛒</span> LuLu Hypermarket</span>
+        <span class="text-sm font-semibold flex items-center gap-2" style="color:var(--text-2)"><span>🛍️</span> Carrefour Qatar</span>
+        <span class="text-sm font-semibold flex items-center gap-2" style="color:var(--text-2)"><span>🍕</span> Talabat</span>
+        <span class="text-sm font-semibold flex items-center gap-2" style="color:var(--text-2)"><span>🚗</span> Uber Qatar</span>
+        <span class="text-sm font-semibold flex items-center gap-2" style="color:var(--text-2)"><span>📱</span> Ooredoo</span>
+        <span class="text-sm font-semibold flex items-center gap-2" style="color:var(--text-2)"><span>📱</span> Vodafone Qatar</span>
+        <span class="text-sm font-semibold flex items-center gap-2" style="color:var(--text-2)"><span>🏋️</span> Aspire Zone</span>
+        <span class="text-sm font-semibold flex items-center gap-2" style="color:var(--text-2)"><span>🛒</span> Noon.com</span>
+        <span class="text-sm font-semibold flex items-center gap-2" style="color:var(--text-2)"><span>🥛</span> Baladna</span>
+        <span class="text-sm font-semibold flex items-center gap-2" style="color:var(--text-2)"><span>⛽</span> Woqod</span>
+        <!-- duplicate for seamless loop -->
+        <span class="text-sm font-semibold flex items-center gap-2" style="color:var(--text-2)"><span>🛒</span> LuLu Hypermarket</span>
+        <span class="text-sm font-semibold flex items-center gap-2" style="color:var(--text-2)"><span>🛍️</span> Carrefour Qatar</span>
+        <span class="text-sm font-semibold flex items-center gap-2" style="color:var(--text-2)"><span>🍕</span> Talabat</span>
+        <span class="text-sm font-semibold flex items-center gap-2" style="color:var(--text-2)"><span>🚗</span> Uber Qatar</span>
+        <span class="text-sm font-semibold flex items-center gap-2" style="color:var(--text-2)"><span>📱</span> Ooredoo</span>
+        <span class="text-sm font-semibold flex items-center gap-2" style="color:var(--text-2)"><span>📱</span> Vodafone Qatar</span>
+        <span class="text-sm font-semibold flex items-center gap-2" style="color:var(--text-2)"><span>🏋️</span> Aspire Zone</span>
+        <span class="text-sm font-semibold flex items-center gap-2" style="color:var(--text-2)"><span>🛒</span> Noon.com</span>
+        <span class="text-sm font-semibold flex items-center gap-2" style="color:var(--text-2)"><span>🥛</span> Baladna</span>
+        <span class="text-sm font-semibold flex items-center gap-2" style="color:var(--text-2)"><span>⛽</span> Woqod</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Features ────────────────────────────────────────────── -->
+  <section id="lp-features" class="py-24 px-5" style="background:var(--bg)">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-16">
+        <p class="text-xs font-semibold uppercase tracking-widest mb-3" style="color:var(--brand)">Everything included</p>
+        <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight mb-4" style="color:var(--text)">Built for life in Qatar</h2>
+        <p class="text-base max-w-xl mx-auto" style="color:var(--text-2)">From Industrial Area karak to Pearl-Qatar fine dining — we know Qatar prices and we'll help you master them.</p>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <template x-for="feat in lpFeatures" :key="feat.title">
+          <div class="lp-feat-card rounded-2xl p-6 border"
+            :style="'background:' + feat.bg + ';border-color:' + feat.ibg">
+            <div class="w-14 h-14 rounded-2xl flex items-center justify-center mb-5"
+              :style="'background:' + feat.ibg + ';color:' + feat.color">
+              <span x-html="feat.icon"></span>
+            </div>
+            <h3 class="font-bold text-base mb-2" style="color:var(--text)" x-text="feat.title"></h3>
+            <p class="text-sm leading-relaxed" style="color:var(--text-2)" x-text="feat.desc"></p>
+          </div>
+        </template>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── AI Showcase ─────────────────────────────────────────── -->
+  <section class="py-24 px-5 overflow-hidden relative" style="background:linear-gradient(165deg,#09090b,#160910 50%,#2a0f1c)">
+    <div class="lp-glow absolute pointer-events-none" style="top:50%;left:50%;transform:translate(-50%,-50%);width:700px;height:400px;border-radius:50%;background:radial-gradient(ellipse,rgba(141,27,61,0.28) 0%,transparent 65%);filter:blur(80px)"></div>
+    <div class="relative max-w-5xl mx-auto">
+      <div class="grid lg:grid-cols-2 gap-16 items-center">
+        <!-- Left text -->
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-widest mb-3" style="color:#f5a3b5">AI-Powered Chat</p>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight mb-5">Your financial advisor,<br>available 24/7</h2>
+          <p class="text-base leading-relaxed mb-8" style="color:rgba(255,255,255,0.5)">Ask anything in English or Arabic. Get instant, personalised answers based on your actual Qatar expenses and salary.</p>
+          <div class="space-y-3">
+            <div class="flex items-center gap-3">
+              <div class="w-8 h-8 rounded-lg flex-shrink-0 flex items-center justify-center" style="background:rgba(141,27,61,0.25)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#f5a3b5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4"><path d="M20 6 9 17l-5-5"/></svg>
+              </div>
+              <span class="text-sm" style="color:rgba(255,255,255,0.65)">"Can I afford a trip to Dubai this month?"</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <div class="w-8 h-8 rounded-lg flex-shrink-0 flex items-center justify-center" style="background:rgba(141,27,61,0.25)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#f5a3b5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4"><path d="M20 6 9 17l-5-5"/></svg>
+              </div>
+              <span class="text-sm" style="color:rgba(255,255,255,0.65)">"Where's the cheapest gym near West Bay?"</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <div class="w-8 h-8 rounded-lg flex-shrink-0 flex items-center justify-center" style="background:rgba(141,27,61,0.25)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#f5a3b5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4"><path d="M20 6 9 17l-5-5"/></svg>
+              </div>
+              <span class="text-sm" style="color:rgba(255,255,255,0.65)">"How much am I wasting on Talabat?"</span>
+            </div>
+          </div>
+          <button @click="authMode = 'signup'; showSetup = true; setupStep = 1" class="btn-primary mt-8 px-6 py-3">
+            Try AI Advisor Free
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </button>
+        </div>
+        <!-- Right: Chat mockup -->
+        <div class="rounded-2xl overflow-hidden" style="background:#111;border:1px solid rgba(255,255,255,0.08)">
+          <!-- Chat header -->
+          <div class="flex items-center gap-3 px-5 py-3.5" style="background:#0a0a0a;border-bottom:1px solid rgba(255,255,255,0.06)">
+            <div class="w-9 h-9 rounded-full bg-brand flex items-center justify-center flex-shrink-0">
+              <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2M20 14h2M15 13v2M9 13v2"/></svg>
+            </div>
+            <div>
+              <div class="text-white text-sm font-semibold">Smart Riyal AI</div>
+              <div class="flex items-center gap-1.5 text-xs" style="color:rgba(255,255,255,0.35)">
+                <span class="w-1.5 h-1.5 rounded-full bg-green-400 inline-block"></span>
+                Online · Google Gemini 2.0
+              </div>
+            </div>
+          </div>
+          <!-- Messages -->
+          <div class="p-4 space-y-3.5">
+            <div class="flex justify-end">
+              <div class="px-4 py-2.5 rounded-2xl rounded-br-sm text-sm text-white" style="background:var(--brand);max-width:80%">Can I afford a weekend trip to Dubai?</div>
+            </div>
+            <div class="flex gap-2.5">
+              <div class="w-7 h-7 rounded-full bg-brand/30 flex items-center justify-center flex-shrink-0 mt-1 text-sm">🤖</div>
+              <div class="px-4 py-3 rounded-2xl rounded-bl-sm text-sm" style="background:#1a1a1a;border:1px solid rgba(255,255,255,0.07);color:rgba(255,255,255,0.75);line-height:1.65;max-width:85%">
+                You have <span class="text-green-400 font-bold">7,840 QAR</span> left this month. A Dubai weekend typically costs <span class="text-white font-semibold">1,800–2,400 QAR</span>.<br><br>
+                ✅ <strong class="text-white">Yes, you can afford it</strong> — just skip 2 Talabat orders this week to stay on track with your savings goal.
+              </div>
+            </div>
+            <div class="flex justify-end">
+              <div class="px-4 py-2.5 rounded-2xl rounded-br-sm text-sm text-white" style="background:var(--brand);max-width:80%">Where's the cheapest gym near West Bay?</div>
+            </div>
+            <div class="flex gap-2.5">
+              <div class="w-7 h-7 rounded-full bg-brand/30 flex items-center justify-center flex-shrink-0 mt-1 text-sm">🤖</div>
+              <div class="px-4 py-3 rounded-2xl rounded-bl-sm text-sm" style="background:#1a1a1a;border:1px solid rgba(255,255,255,0.07);color:rgba(255,255,255,0.75);line-height:1.65;max-width:85%">
+                🥇 <strong class="text-white">Fitness First City Center</strong> — 280 QAR/mo<br>
+                🥈 <strong class="text-white">UFC Gym West Bay</strong> — 320 QAR/mo<br>
+                🥉 <strong class="text-white">Gold's Gym Landmark</strong> — 350 QAR/mo<br><br>
+                <span style="color:rgba(255,255,255,0.4)">vs your current 450 QAR — switch and save <span class="text-green-400 font-bold">170 QAR/month</span></span>
+              </div>
+            </div>
+          </div>
+          <!-- Typing indicator -->
+          <div class="px-5 py-3 flex items-center gap-2 border-t" style="border-color:rgba(255,255,255,0.06)">
+            <div class="flex gap-1">
+              <div class="lp-dot w-1.5 h-1.5 rounded-full" style="background:rgba(255,255,255,0.3)"></div>
+              <div class="lp-dot w-1.5 h-1.5 rounded-full" style="background:rgba(255,255,255,0.3)"></div>
+              <div class="lp-dot w-1.5 h-1.5 rounded-full" style="background:rgba(255,255,255,0.3)"></div>
+            </div>
+            <span class="text-xs" style="color:rgba(255,255,255,0.25)">AI Advisor is ready for your questions…</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Testimonials ────────────────────────────────────────── -->
+  <section class="py-24 px-5" style="background:var(--surface);border-top:1px solid var(--border)">
+    <div class="max-w-5xl mx-auto">
+      <div class="text-center mb-14">
+        <p class="text-xs font-semibold uppercase tracking-widest mb-3" style="color:var(--brand)">Real users · Real savings</p>
+        <h2 class="text-3xl font-extrabold tracking-tight mb-3" style="color:var(--text)">What people in Doha are saying</h2>
+        <p style="color:var(--text-2)">Trusted by expats, locals, and everyone in between.</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Testimonial 1 -->
+        <div class="lp-testi rounded-2xl p-6 border" style="background:var(--surface-2);border-color:var(--border)">
+          <div class="flex items-center gap-1 text-yellow-400 mb-4" style="font-size:13px">★★★★★</div>
+          <p class="text-sm leading-relaxed mb-6" style="color:var(--text-2)">"I was spending 800 QAR a month on Talabat without realising. Smart Riyal showed me the breakdown and I cut it to 200 QAR. Saving 600 QAR extra every month now!"</p>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full flex items-center justify-center text-sm font-bold text-white flex-shrink-0" style="background:linear-gradient(135deg,#8D1B3D,#c0274f)">A</div>
+            <div>
+              <div class="font-semibold text-sm" style="color:var(--text)">Ahmed Al-Rashid</div>
+              <div class="text-xs" style="color:var(--text-3)">Engineer · West Bay, Doha</div>
+            </div>
+          </div>
+        </div>
+        <!-- Testimonial 2 -->
+        <div class="lp-testi rounded-2xl p-6 border" style="background:var(--surface-2);border-color:var(--border)">
+          <div class="flex items-center gap-1 text-yellow-400 mb-4" style="font-size:13px">★★★★★</div>
+          <p class="text-sm leading-relaxed mb-6" style="color:var(--text-2)">"The receipt scanner is a game changer. I snap photos of Carrefour receipts and everything logs automatically in 5 seconds. Worth every riyal of the subscription."</p>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full flex items-center justify-center text-sm font-bold text-white flex-shrink-0" style="background:linear-gradient(135deg,#1d4ed8,#60a5fa)">M</div>
+            <div>
+              <div class="font-semibold text-sm" style="color:var(--text)">Maria Santos</div>
+              <div class="text-xs" style="color:var(--text-3)">Nurse · Al Sadd, Doha</div>
+            </div>
+          </div>
+        </div>
+        <!-- Testimonial 3 -->
+        <div class="lp-testi rounded-2xl p-6 border" style="background:var(--surface-2);border-color:var(--border)">
+          <div class="flex items-center gap-1 text-yellow-400 mb-4" style="font-size:13px">★★★★★</div>
+          <p class="text-sm leading-relaxed mb-6" style="color:var(--text-2)">"Best 10 QAR I spend each month. The AI told me to switch phone plans and I saved 75 QAR instantly. Plus I won 50 QAR in the last lottery draw — love this app!"</p>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full flex items-center justify-center text-sm font-bold text-white flex-shrink-0" style="background:linear-gradient(135deg,#059669,#34d399)">S</div>
+            <div>
+              <div class="font-semibold text-sm" style="color:var(--text)">Siddharth Nair</div>
+              <div class="text-xs" style="color:var(--text-3)">IT Manager · Al Duhail, Doha</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── How it works ────────────────────────────────────────── -->
+  <section id="lp-howitworks" class="py-24 px-5" style="background:var(--bg);border-top:1px solid var(--border)">
+    <div class="max-w-4xl mx-auto">
+      <div class="text-center mb-16">
+        <p class="text-xs font-semibold uppercase tracking-widest mb-3" style="color:var(--brand)">Simple setup</p>
+        <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight mb-4" style="color:var(--text)">Up and running in 2 minutes</h2>
+        <p style="color:var(--text-2)">No bank connection needed. Just enter your salary and start tracking.</p>
+      </div>
+      <div class="grid md:grid-cols-3 gap-10">
+        <template x-for="step in lpSteps" :key="step.num">
+          <div class="text-center">
+            <div class="w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-5" style="background:var(--brand-bg);border:2px solid var(--brand-bg2);color:var(--brand)">
+              <span x-html="step.icon"></span>
+            </div>
+            <div class="inline-block px-3 py-0.5 rounded-full text-xs font-bold mb-3" style="background:var(--brand-bg);color:var(--brand)">
+              <span x-text="'Step ' + step.num"></span>
+            </div>
+            <h3 class="font-bold text-base mb-2" style="color:var(--text)" x-text="step.title"></h3>
+            <p class="text-sm leading-relaxed" style="color:var(--text-2)" x-text="step.desc"></p>
+          </div>
+        </template>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Pricing ─────────────────────────────────────────────── -->
+  <section id="lp-pricing" class="py-24 px-5" style="background:var(--surface);border-top:1px solid var(--border)">
+    <div class="max-w-4xl mx-auto">
+      <div class="text-center mb-14">
+        <p class="text-xs font-semibold uppercase tracking-widest mb-3" style="color:var(--brand)">Pricing</p>
+        <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight mb-3" style="color:var(--text)">Simple, fair, Qatar-priced</h2>
+        <p style="color:var(--text-2)">Less than a karak tea per day. Cancel anytime.</p>
+      </div>
+      <div class="grid md:grid-cols-2 gap-8 max-w-3xl mx-auto">
+        <!-- Free plan -->
+        <div class="rounded-2xl p-7 border" style="background:var(--surface-2);border-color:var(--border)">
+          <div class="text-xs font-bold uppercase tracking-widest mb-2" style="color:var(--text-3)">Free Trial</div>
+          <div class="flex items-end gap-2 mb-5">
+            <span class="text-5xl font-extrabold" style="color:var(--text)">0</span>
+            <span class="mb-2" style="color:var(--text-3)">QAR / 7 days</span>
+          </div>
+          <div class="space-y-3 mb-7">
+            <div class="flex items-center gap-3 text-sm" style="color:var(--text-2)">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4 flex-shrink-0" style="stroke:#16a34a"><path d="M20 6 9 17l-5-5"/></svg>
+              Full access for 7 days
+            </div>
+            <div class="flex items-center gap-3 text-sm" style="color:var(--text-2)">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4 flex-shrink-0" style="stroke:#16a34a"><path d="M20 6 9 17l-5-5"/></svg>
+              AI chat & receipt scanning
+            </div>
+            <div class="flex items-center gap-3 text-sm" style="color:var(--text-2)">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4 flex-shrink-0" style="stroke:#16a34a"><path d="M20 6 9 17l-5-5"/></svg>
+              No credit card required
+            </div>
+          </div>
+          <button @click="authMode = 'signup'; showSetup = true; setupStep = 1" class="btn-secondary w-full py-3">Start Free Trial</button>
+        </div>
+        <!-- Pro plan -->
+        <div class="rounded-2xl overflow-hidden shadow-2xl" style="border:2px solid var(--brand)">
+          <div class="px-7 pt-7 pb-6 text-white" style="background:linear-gradient(135deg,#8D1B3D 0%,#5C0F27 100%)">
+            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold mb-4" style="background:rgba(255,255,255,0.15)">⭐ Most Popular</div>
+            <div class="text-xs font-bold uppercase tracking-widest mb-1 text-white/50">Pro Plan</div>
+            <div class="flex items-end gap-2 mb-1">
+              <span class="text-5xl font-extrabold">10</span>
+              <span class="text-white/55 mb-2.5">QAR / month</span>
+            </div>
+            <p class="text-white/45 text-xs">Or 99 QAR/year — save 17%</p>
+          </div>
+          <div class="p-7 space-y-3" style="background:var(--surface)">
+            <template x-for="item in lpPlanFeatures" :key="item">
+              <div class="flex items-center gap-3">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4 flex-shrink-0" style="stroke:#16a34a"><path d="M20 6 9 17l-5-5"/></svg>
+                <span class="text-sm" style="color:var(--text)" x-text="item"></span>
+              </div>
+            </template>
+            <div class="pt-3">
+              <button @click="authMode = 'signup'; showSetup = true; setupStep = 1" class="btn-primary w-full py-3 text-sm justify-center">
+                Get Started — Free Trial
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </button>
+              <p class="text-xs mt-2.5 text-center" style="color:var(--text-3)">No credit card · Cancel anytime</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Final CTA ───────────────────────────────────────────── -->
+  <section class="py-24 px-5 text-center relative overflow-hidden" style="background:linear-gradient(165deg,#09090b 0%,#160910 50%,#2a0f1c 100%)">
+    <div class="lp-glow absolute pointer-events-none" style="top:0;left:50%;transform:translateX(-50%);width:700px;height:350px;border-radius:50%;background:radial-gradient(ellipse,rgba(141,27,61,0.4) 0%,transparent 70%);filter:blur(60px)"></div>
+    <!-- Dot pattern -->
+    <div class="lp-dot-grid absolute inset-0 pointer-events-none" style="opacity:0.4"></div>
+    <div class="relative max-w-2xl mx-auto">
+      <!-- Smart Riyal Logo -->
+      <div class="w-20 h-20 rounded-3xl mx-auto mb-8 flex items-center justify-center" style="background:linear-gradient(135deg,#c0274f,#7a1535);box-shadow:0 20px 60px rgba(141,27,61,0.55)">
+        <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-11 h-11">
+          <rect x="3" y="23" width="6.5" height="11" rx="1.8" fill="rgba(255,255,255,0.38)"/>
+          <rect x="13" y="16" width="6.5" height="18" rx="1.8" fill="rgba(255,255,255,0.68)"/>
+          <rect x="23" y="7" width="6.5" height="27" rx="1.8" fill="white"/>
+          <path d="M28 2L29.5 5.5L33 7L29.5 8.5L28 12L26.5 8.5L23 7L26.5 5.5Z" fill="rgba(255,215,80,0.92)"/>
+        </svg>
+      </div>
+      <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight mb-5">Ready to master your money<br>in Qatar?</h2>
+      <p class="mb-10 text-base max-w-md mx-auto" style="color:rgba(255,255,255,0.5)">Join 2,400+ people in Doha who are saving smarter every month. Free trial — no card needed.</p>
+      <div class="flex flex-wrap items-center gap-4 justify-center mb-8">
+        <button @click="authMode = 'signup'; showSetup = true; setupStep = 1"
+          class="flex items-center gap-2.5 px-8 py-4 rounded-xl font-bold text-sm text-white transition-all hover:scale-105 active:scale-95"
+          style="background:linear-gradient(135deg,#8D1B3D,#c0274f);box-shadow:0 8px 40px rgba(141,27,61,0.55)">
+          Create Free Account
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </button>
+        <button @click="authMode = 'login'; showSetup = true"
+          class="flex items-center gap-2 px-7 py-4 rounded-xl font-bold text-sm transition-all"
+          style="color:rgba(255,255,255,0.6);border:1px solid rgba(255,255,255,0.15);background:rgba(255,255,255,0.05)">
+          Sign In
+        </button>
+      </div>
+      <div class="flex flex-wrap items-center gap-6 justify-center">
+        <div class="flex items-center gap-2" style="color:rgba(255,255,255,0.3)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <span class="text-xs">Bank-grade security</span>
+        </div>
+        <div class="flex items-center gap-2" style="color:rgba(255,255,255,0.3)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+          <span class="text-xs">Cancel anytime</span>
+        </div>
+        <div class="flex items-center gap-2" style="color:rgba(255,255,255,0.3)">
+          <span>🇶🇦</span>
+          <span class="text-xs">Built for Qatar</span>
+        </div>
+        <div class="flex items-center gap-2" style="color:rgba(255,255,255,0.3)">
+          <span>🤖</span>
+          <span class="text-xs">Powered by Google Gemini</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Footer ─────────────────────────────────────────────── -->
+  <footer class="py-14 px-5" style="background:var(--surface);border-top:1px solid var(--border)">
+    <div class="max-w-5xl mx-auto">
+      <!-- Top grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-10 mb-10">
+        <!-- Brand col -->
+        <div>
+          <div class="flex items-center gap-2.5 mb-4">
+            <div class="w-9 h-9 rounded-xl flex items-center justify-center" style="background:linear-gradient(135deg,#c0274f,#7a1535);box-shadow:0 4px 12px rgba(141,27,61,0.35)">
+              <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-5 h-5">
+                <rect x="2.5" y="15" width="4" height="7" rx="1.2" fill="rgba(255,255,255,0.4)"/>
+                <rect x="9.5" y="10" width="4" height="12" rx="1.2" fill="rgba(255,255,255,0.7)"/>
+                <rect x="16.5" y="4" width="4" height="18" rx="1.2" fill="white"/>
+                <path d="M21 1L22 3.3L24 4.2L22 5.1L21 7.4L20 5.1L18 4.2L20 3.3Z" fill="rgba(255,215,80,0.9)"/>
+              </svg>
+            </div>
+            <div class="flex items-baseline gap-1">
+              <span class="font-extrabold text-sm" style="color:var(--text)">Smart</span>
+              <span class="font-extrabold text-sm" style="color:var(--brand)">Riyal</span>
+            </div>
+          </div>
+          <p class="text-sm leading-relaxed mb-4" style="color:var(--text-3)">The only AI-powered budget app built specifically for life in Qatar. Track smarter, save more, win prizes.</p>
+          <div class="flex items-center gap-2">
+            <span class="text-yellow-400 text-sm">★★★★★</span>
+            <span class="text-xs" style="color:var(--text-3)">2,400+ users in Doha</span>
+          </div>
+        </div>
+        <!-- Product links -->
+        <div>
+          <div class="text-xs font-bold uppercase tracking-widest mb-4" style="color:var(--text-3)">Product</div>
+          <div class="space-y-2.5">
+            <div><a onclick="document.getElementById('lp-features').scrollIntoView({behavior:'smooth'})" class="text-sm cursor-pointer transition-colors hover:text-brand" style="color:var(--text-2);text-decoration:none">Features</a></div>
+            <div><a onclick="document.getElementById('lp-howitworks').scrollIntoView({behavior:'smooth'})" class="text-sm cursor-pointer transition-colors hover:text-brand" style="color:var(--text-2);text-decoration:none">How it works</a></div>
+            <div><a onclick="document.getElementById('lp-pricing').scrollIntoView({behavior:'smooth'})" class="text-sm cursor-pointer transition-colors hover:text-brand" style="color:var(--text-2);text-decoration:none">Pricing</a></div>
+            <div><a @click="authMode='login'; showSetup=true" class="text-sm cursor-pointer transition-colors hover:text-brand" style="color:var(--text-2);text-decoration:none">Sign In</a></div>
+          </div>
+        </div>
+        <!-- Prize draw widget -->
+        <div>
+          <div class="text-xs font-bold uppercase tracking-widest mb-4" style="color:var(--text-3)">Live Prize Draw</div>
+          <div class="rounded-2xl p-4 border" style="background:var(--surface-2);border-color:var(--border)">
+            <div class="flex items-center gap-3 mb-3">
+              <div class="w-12 h-12 rounded-2xl flex items-center justify-center text-2xl flex-shrink-0" style="background:linear-gradient(135deg,rgba(201,162,39,0.2),rgba(160,122,26,0.2));border:1px solid rgba(201,162,39,0.3)">🏆</div>
+              <div>
+                <div class="text-sm font-bold" style="color:var(--text)">iPhone 17 Pro Max</div>
+                <div class="text-xs font-semibold" style="color:var(--brand)">6,500 QAR value</div>
+              </div>
+            </div>
+            <div class="text-xs mb-3" style="color:var(--text-3)">1 QAR per ticket · Subscribers only</div>
+            <button @click="authMode='signup'; showSetup=true; setupStep=1" class="btn-primary w-full py-2 text-xs">
+              🎟️ Join & Play
+            </button>
+          </div>
+        </div>
+      </div>
+      <!-- Bottom bar -->
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3" style="border-top:1px solid var(--border)">
+        <p class="text-xs" style="color:var(--text-3)">© 2026 Smart Riyal · Built for Qatar 🇶🇦</p>
+        <p class="text-xs text-center" style="color:var(--text-3)">Lottery is a promotional draw, not gambling · Privacy-first · No bank connection required</p>
+      </div>
+    </div>
+  </footer>
+
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════════════
+
+</body>
+</html>

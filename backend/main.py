@@ -70,12 +70,31 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-FRONTEND_DIR = os.path.join(os.path.dirname(__file__), "..", "frontend")
+# Strip /api prefix so frontend calls /api/users → /users
+from starlette.middleware.base import BaseHTTPMiddleware
+class StripApiPrefix(BaseHTTPMiddleware):
+    async def dispatch(self, request: Request, call_next):
+        if request.scope["path"].startswith("/api/"):
+            request.scope["path"] = request.scope["path"][4:]
+            request.scope["raw_path"] = request.scope["path"].encode()
+        elif request.scope["path"] == "/api":
+            request.scope["path"] = "/"
+            request.scope["raw_path"] = b"/"
+        return await call_next(request)
+
+app.add_middleware(StripApiPrefix)
+
+# In production, serve built React dist; in dev, fall back to raw frontend
+_BACKEND_DIR  = os.path.dirname(__file__)
+_DIST_DIR     = os.path.join(_BACKEND_DIR, "..", "frontend", "dist")
+_LEGACY_DIR   = os.path.join(_BACKEND_DIR, "..", "frontend")
+FRONTEND_DIR  = _DIST_DIR if os.path.isdir(_DIST_DIR) else _LEGACY_DIR
 
 
 @app.get("/", response_class=FileResponse, include_in_schema=False)
 def serve_index():
-    return FileResponse(os.path.join(FRONTEND_DIR, "index.html"))
+    index = os.path.join(FRONTEND_DIR, "index.html")
+    return FileResponse(index)
 
 
 # ── Users ────────────────────────────────────────────────────────────────────
@@ -1249,8 +1268,23 @@ async def sms_inbound(
 
 
 # Serve static assets — must come after all API routes
-# /css and /js paths match what the Capacitor bundle serves at root level
-app.mount("/css", StaticFiles(directory=os.path.join(FRONTEND_DIR, "css")), name="css-static")
-app.mount("/js",  StaticFiles(directory=os.path.join(FRONTEND_DIR, "js")),  name="js-static")
-# Keep /static mount for backward compatibility
-app.mount("/static", StaticFiles(directory=FRONTEND_DIR), name="static")
+_assets_dir = os.path.join(FRONTEND_DIR, "assets")
+if os.path.isdir(_assets_dir):
+    # Production: Vite build output has an /assets folder
+    app.mount("/assets", StaticFiles(directory=_assets_dir), name="vite-assets")
+else:
+    # Development: legacy Alpine.js frontend
+    _css = os.path.join(FRONTEND_DIR, "css")
+    _js  = os.path.join(FRONTEND_DIR, "js")
+    if os.path.isdir(_css):
+        app.mount("/css", StaticFiles(directory=_css), name="css-static")
+    if os.path.isdir(_js):
+        app.mount("/js",  StaticFiles(directory=_js),  name="js-static")
+    app.mount("/static", StaticFiles(directory=FRONTEND_DIR), name="static")
+
+# SPA catch-all — return index.html for any unmatched path
+from fastapi.responses import HTMLResponse
+@app.get("/{full_path:path}", response_class=FileResponse, include_in_schema=False)
+def spa_fallback(full_path: str):
+    index = os.path.join(FRONTEND_DIR, "index.html")
+    return FileResponse(index)

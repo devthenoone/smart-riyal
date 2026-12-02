@@ -3,9 +3,20 @@ import os
 import json
 import re
 import base64
-import anthropic
-from google import genai
-from google.genai import types
+try:
+    import anthropic
+    _ANTHROPIC_OK = True
+except ImportError:
+    anthropic = None  # type: ignore
+    _ANTHROPIC_OK = False
+try:
+    from google import genai
+    from google.genai import types
+    _GEMINI_OK = True
+except ImportError:
+    genai = None  # type: ignore
+    types = None  # type: ignore
+    _GEMINI_OK = False
 
 CATEGORIES = [
     "Food & Groceries", "Restaurants & Delivery", "Transport",

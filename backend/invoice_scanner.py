@@ -3,9 +3,24 @@ import os
 import io
 import json
 import re
-import pdfplumber
-import anthropic
-from google import genai
+try:
+    import pdfplumber
+    _PDFPLUMBER_OK = True
+except ImportError:
+    pdfplumber = None  # type: ignore
+    _PDFPLUMBER_OK = False
+try:
+    import anthropic
+    _ANTHROPIC_OK = True
+except ImportError:
+    anthropic = None  # type: ignore
+    _ANTHROPIC_OK = False
+try:
+    from google import genai
+    _GEMINI_OK = True
+except ImportError:
+    genai = None  # type: ignore
+    _GEMINI_OK = False
 
 CATEGORIES = [
     "Food & Groceries", "Restaurants & Delivery", "Transport",

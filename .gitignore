@@ -7,8 +7,8 @@ backend/**/__pycache__/
 *.pyd
 .Python
 *.egg-info/
-dist/
-build/
+backend/dist/
+backend/build/
 *.so
 
 # Database (contains user data - never commit)

@@ -9,9 +9,21 @@ from __future__ import annotations
 import os
 import re
 import time
-import anthropic
-from google import genai
-from google.genai import types
+try:
+    import anthropic
+    _ANTHROPIC_OK = True
+except ImportError:
+    anthropic = None  # type: ignore
+    _ANTHROPIC_OK = False
+
+try:
+    from google import genai
+    from google.genai import types
+    _GEMINI_OK = True
+except ImportError:
+    genai = None  # type: ignore
+    types = None  # type: ignore
+    _GEMINI_OK = False
 
 # ── System prompt ─────────────────────────────────────────────────────────────
 
@@ -400,6 +412,8 @@ def _is_rate_limited(err: str) -> bool:
 
 
 def _chat_claude(api_key: str, system: str, messages: list) -> str:
+    if not _ANTHROPIC_OK:
+        raise ImportError("anthropic package not installed")
     client = anthropic.Anthropic(api_key=api_key)
     response = client.messages.create(
         model="claude-3-5-haiku-20241022",
@@ -411,6 +425,8 @@ def _chat_claude(api_key: str, system: str, messages: list) -> str:
 
 
 def _chat_gemini(api_key: str, system: str, messages: list) -> str:
+    if not _GEMINI_OK:
+        raise ImportError("google-generativeai package not installed")
     client = genai.Client(api_key=api_key)
     history = []
     for m in messages[:-1]:
